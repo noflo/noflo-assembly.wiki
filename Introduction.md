@@ -37,3 +37,23 @@ To give you an idea of the impact that refactoring a part of NoFlo backend with 
 **To**
 
 [[images/refactor_to.png]]
+
+## Mental image
+
+With a solid approach to application design, you can view the whole application as a mental image and you can refer to that image every time you need to think about application architecture or behavior.
+
+Consider whole application as an industrial factory producing complex objects. Parts of the application that implement specific features are assembly lines. Multiple assembly lines are connected together in a shape similar to a skeleton of fish.
+
+Assembly lines consist of worker components and incoming objects are passed from one worker to another, producing a complete or intermediate result at the end of the line.
+
+Parts of the assembly line are black boxed as subgraphs, meaning that some of the workers are assembly lines themselves. Requests travel along the assembly line as composite assembly objects, being added more data or modified the existing. 
+
+Assembly lines can be split into parallel lines and converged back to make the request processing time shorter, but splitting and merging is always explicit in the graph and even when the request is split into multiple packets, it still references the original object to be merged or rejected correctly when needed.
+
+### Glossary
+
+* *Assembly line* - a graph that passes assembly messages along
+* *Assembly message* or *product* or *aggregate* - an IP object that contains all the data belonging to a request, including the request itself, data required for further processing and intermediate results
+* *Assembly workers* - components that follow the ports and message passing convention below and can be combined into assembly lines
+
+No more theory needed, now you can proceed to the library examples or conventions in this Wiki.
