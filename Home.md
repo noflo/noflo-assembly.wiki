@@ -4,7 +4,7 @@ NoFlo Assembly is a design pattern and a library that supports it. While the lib
 
 ## Contents
 
-1. Introduction
+1. [[Introduction]]
 2. Components and Ports
-3. Message Passing
-4. Error Handling
+3. Message passing
+4. Error handling
