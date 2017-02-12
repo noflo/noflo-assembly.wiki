@@ -26,4 +26,14 @@ This pattern takes the visual part to a high level of abstraction and is not mea
 
 Primary application domain of this pattern is data processing backends and APIs, and other systems that deal with requests or jobs.
 
+## Refactoring example
 
+To give you an idea of the impact that refactoring a part of NoFlo backend with Assembly Line can have, here are a couple of graph screenshots.
+
+**From**
+
+[[images/refactor_from.png]]
+
+**To**
+
+[[images/refactor_to.png]]
