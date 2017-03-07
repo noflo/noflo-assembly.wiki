@@ -43,3 +43,15 @@ Routing multiple assembly lines into multiple other assembly lines can be done b
 Components with multiple inputs or outputs are not necessarily of the above types. They can just have some control inputs or side outputs, or there can be no concurrency intended.
 
 An example of such components is [SupplyBodyParts](https://github.com/noflo/noflo-assembly/blob/master/example/components/SupplyBodyParts.js)
+
+## Convention on Ports
+
+* `IN` is the default input port for an incoming assembly message. Use any meaningful names for input ports if the component merges multiple assemblies into one.
+* `OUT` is the default output port for outgoing assembly messages. Use any meaningful names for output ports if the component splits an assembly into multiple ones.
+* Use other input ports, especially the `control` ports, for complementary data required for the component to do its job as needed. We don’t limit input and output to assembly messages only.
+
+As a positive side effect of this, you can use a more terse syntax to describe graphs in .FBP format, omitting the default port names understood by `fbp-parser`:
+
+```
+Validate(app/Validate) -> DoSomething(app/DoSomething) -> SendResponse(app/SendResponse)
+```
