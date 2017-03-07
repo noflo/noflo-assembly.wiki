@@ -1,6 +1,6 @@
-## Component interface
+## Component types
 
-For a code reference on this topic, please see the [Component interface](https://github.com/noflo/noflo-assembly#component-interface) section of the reference. Below are more theoretic considerations about different types of components.
+For a code reference on component interface, please see the [Component interface](https://github.com/noflo/noflo-assembly#component-interface) section of the reference. Below are more theoretic considerations about different types of components.
 
 ### Relay components
 
