@@ -1,6 +1,6 @@
-# NoFlo Assembly Line Documentation
+# NoFlo Assembly-pedia
 
-NoFlo Assembly is a design pattern and a library that supports it. While the library can be found in the [GIT repo](https://github.com/noflo/noflo-assembly), this Wiki provides documentation on the design pattern and ways to use the library.
+NoFlo Assembly Line is a design pattern and a library that supports it. While the library and code reference can be found in the [GIT repo](https://github.com/noflo/noflo-assembly), this Wiki provides documentation on the design pattern and best practices.
 
 ## Contents
 
