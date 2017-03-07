@@ -7,4 +7,4 @@ NoFlo Assembly Line is a design pattern and a library that supports it. While th
 1. [[Introduction]]
 2. [[Components and Ports]]
 3. [[Message passing]]
-4. Error handling
+4. [[Error handling]]
