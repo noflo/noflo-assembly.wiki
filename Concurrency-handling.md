@@ -60,3 +60,33 @@ By default IPs from different scopes are not visible to the same `process` funct
   // Now given the ip, port and ip.scope we can do buffering and/or processing of generic kind
 }
 ```
+
+## Parallel branches
+
+Parallel branches in the graph may reduce response time per each request. While making parallel branches in the graph is easy with fan-out and fan-in nodes, there are several details to be aware of.
+
+### References vs. clones
+
+In Classical FBP (e.g. JavaFBP) the default policy for fan-out nodes (with same data being sent to multiple connections) is to send different clones of the same IP to each of the connections. This kind of behavior guarantees that no races occur when parallel branches attempt to read or modify the same IP.
+
+In NoFlo the default policy for fan-out nodes is to send the reference to the same IP object to each of the connections. It can save memory and processing time, and makes it possible for the changes to be visible in other branches (which is used in our [[Error handling]] pattern). But it makes the IPs unprotected from data races upon concurrent access.
+
+NoFlo provides `IP.clonable` property to take control over this behavior, so if a component send an IP with `clonable: true` property, it will behave like Classical FBP and send clones of this IP rather than the reference to the same object:
+
+```javascript
+const ip = new IP('data', msg, { clonable: true });
+output.sendDone(ip);
+```
+
+### Forks
+
+In Assembly Line the approach is to take the best of the two worlds: have the lightness and visibility of the references, and protect data from races by cloning.
+
+By default assembly messages are passed by reference. However, when an assembly line is split into multiple lines, a decision on how to split the message has to be made:
+
+ - if you know for sure, that parallel branches will never try to modify the same message properties, the same message can be passed to all outputs;
+ - otherwise it would make sense to use `fork()` and then `merge()` when merging the parallel lines back into one.
+
+Forked messages do not reference the same object. But they have properties which may reference the same object. For instance, if `m1` and `m2` are the forks of `m0`, then `m0.errors === m1.errors === m2.errors`. Like mentioned before, this is critical for [[Error handling]] in parallel branches. When forking, you can specify message properties to be omitted or cloned rather than copied by reference.
+
+See the fork/merge API reference [here](https://github.com/noflo/noflo-assembly#concurrency-helpers).
